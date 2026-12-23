@@ -49,7 +49,7 @@ if(intake){
    }
    notify('Sending your request…')
    data.delete('botcheck')
-   const result=await fetch(intake.action,{method:'POST',headers:{Accept:'application/json'},body:data,signal:AbortSignal.timeout(25000)})
+   const result=await fetch(intake.action,{method:'POST',headers:{Accept:'application/json','Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(data.entries())),signal:AbortSignal.timeout(35000)})
    const response=await result.json()
    if(!result.ok||response.success!==true)throw Error('We could not submit your request. Check your details and try again, or contact support@stallionnexus.com.')
    sent=true;intake.reset()
