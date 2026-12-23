@@ -72,20 +72,12 @@ if(weekly){
  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\uFEFF'+content],{type:'text/csv;charset=utf-8'}));link.download='Stallion-Nexus-week.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)
  }
 }
-if($('#contact'))$('#contact').onsubmit=e=>{
- e.preventDefault()
- const data=new FormData(e.target),body=encodeURIComponent(Array.from(data,([k,v])=>k+': '+v).join('\n'))
- out.textContent='Send the draft in your app. If it does not open, contact support@stallionnexus.com directly.'
- if(e.submitter?.value==='wa')window.open('https://wa.me/17706093466?text='+body,'_blank','noopener')
- else location.href='mailto:support@stallionnexus.com?subject='+encodeURIComponent(data.get('Service'))+'&body='+body
-}
 if($('.carousel')){
- const area=$('.carousel'),dots=all('.dot'),slides=all('.slide'),toggle=$('#toggle')
+ const area=$('.carousel'),dots=all('.dot'),slides=all('.slide')
  let current=0,stopped=matchMedia('(prefers-reduced-motion: reduce)').matches,timer,start
  setTimeout(()=>area.classList.add("ready"),2300)
  function play(){
   clearInterval(timer)
-  toggle.setAttribute('aria-label',stopped?'Play slideshow':'Pause slideshow')
   area.classList.toggle('stopped',stopped)
   if(!stopped)timer=setInterval(()=>{
    if(!area.isConnected){clearInterval(timer);return}
@@ -101,9 +93,9 @@ if($('.carousel')){
   })
  }
  dots.forEach((d,i)=>d.onclick=()=>{showSlide(i);stopped=true;play()})
- toggle.onclick=()=>{stopped=!stopped;play()}
  area.addEventListener('touchstart',e=>start=e.touches[0].clientX,{passive:true})
  area.addEventListener('touchend',e=>{const diff=start-e.changedTouches[0].clientX;if(Math.abs(diff)>60){showSlide(current+Math.sign(diff));stopped=true;play()}},{passive:true})
+ area.addEventListener('focusin',()=>{stopped=true;play()})
  play()
 }
 
